@@ -1,0 +1,37 @@
+---
+layout: base.njk
+theme: paper
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="{{ "/" | rel(page.url) }}">Home</a> <span aria-hidden="true">&rsaquo;</span>
+  {% if p.kind == "toc" -%}
+    <span aria-current="page">{{ p.familyName }}</span>
+  {%- else -%}
+    <a href="{{ ("/" + p.family + "/index.htm") | rel(page.url) }}">{{ p.familyName }}</a> <span aria-hidden="true">&rsaquo;</span>
+    <span aria-current="page">{{ p.pageTitle }}</span>
+  {%- endif %}
+</nav>
+
+<header class="page-head">
+  {% if p.kind == "toc" -%}
+    <h1 class="family-heading">{{ p.familyTitle }}</h1>
+  {%- else -%}
+    <p class="family-title">{{ p.familyTitle }}</p>
+    <h1>{{ p.pageTitle }}</h1>
+  {%- endif %}
+</header>
+<hr>
+
+{% if p.kind == "names" -%}
+<div class="name-filter" hidden>
+  <label for="name-filter">Find a name</label>
+  <input type="search" id="name-filter" placeholder="Type a name, year or place" autocomplete="off">
+  <p class="name-filter-count" aria-live="polite"></p>
+</div>
+{%- endif %}
+
+<div class="paf paf-{{ p.kind }}">
+{{ content | safe }}
+</div>
+
+{% if p.kind == "names" %}<script src="{{ "/assets/name-filter.js" | rel(page.url) }}" defer></script>{% endif %}

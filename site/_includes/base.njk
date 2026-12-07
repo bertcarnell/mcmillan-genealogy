@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if baseHref %}
+  <base href="{{ env.base }}">
+  {%- endif %}
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="Genealogy of the McMillan family and related lines, compiled by {{ site.author }}.">
+  <link rel="stylesheet" href="{{ "/assets/site.css" | rel(page.url) }}">
+</head>
+<body class="theme-{{ theme or 'paper' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ "/" | rel(page.url) }}">{{ site.title }}</a>
+      <nav class="family-nav" aria-label="Family lines">
+        <ul>
+          {%- for f in legacy.families %}
+          <li><a href="{{ ("/" + f.slug + "/index.htm") | rel(page.url) }}"{% if p and f.slug == p.family %} aria-current="true"{% endif %}>{{ f.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap content">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Compiled by {{ site.author }} &middot; <a href="mailto:{{ site.email }}">E-mail</a>
+      &middot; Family pages produced with <a href="https://www.familysearch.org">Personal Ancestral File</a>
+    </div>
+  </footer>
+</body>
+</html>
