@@ -1,0 +1,16 @@
+{
+  "name": "mcmillan-genealogy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genealogy of the McMillan family - static site built from the original pages in docs/",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "check": "node scripts/check-links.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "cheerio": "^1.2.0"
+  }
+}

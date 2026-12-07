@@ -1,0 +1,11 @@
+---
+pagination:
+  data: legacy.pages
+  size: 1
+  alias: p
+permalink: "{{ p.url }}"
+layout: family.njk
+eleventyComputed:
+  title: "{{ p.pageTitle }} – {{ p.familyName }}"
+---
+{{ p.content | safe }}

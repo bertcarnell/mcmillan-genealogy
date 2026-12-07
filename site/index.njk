@@ -1,0 +1,42 @@
+---
+layout: base.njk
+theme: stone
+title: Hello Cousins
+---
+{#- Content of the original home page, docs/default.htm. -#}
+<h1 class="home-title">Hello Cousins</h1>
+
+<section class="home-panel">
+  <h2 class="home-subtitle">A word about the conventions I use</h2>
+  <ol class="conventions">
+    <li><span class="term">dd-mm-yyyy</span> <span>date is proven or provable</span></li>
+    <li><span class="term">yyyy</span> <span>date is provably that year</span></li>
+    <li><span class="term">yyyy-yyyy</span> <span>date is provably within this range</span></li>
+    <li><span class="term"><b>abt</b> yyyy</span> <span>NOT proven &ndash; circumstantial evidence makes it near this date</span></li>
+    <li><span class="term">?</span> <span>with date, place, or name indicates circumstantial evidence supports, but NO proof</span></li>
+    <li><span class="term">(***)</span> <span>enclosed with parentheses means pure guess</span></li>
+  </ol>
+</section>
+
+<section class="home-panel">
+  <h2 class="home-links-title"><b><i>Links to various lines</i></b></h2>
+  <ul class="lines">
+    {%- for f in legacy.families %}
+    <li>
+      <a href="{{ ("/" + f.slug + "/index.htm") | rel(page.url) }}">{{ f.name }}</a>
+      <span class="line-detail">{{ f.title }}</span>
+    </li>
+    {%- endfor %}
+    <li>FTP site - raw data and work papers [requires password to edit or change &ndash; anyone can view]
+      <span class="line-detail">(The FTP site was part of the original web server and is no longer available.)</span></li>
+  </ul>
+</section>
+
+<section class="keep-in-mind">
+  <h2>Please Keep in Mind</h2>
+  <ol>
+    <li>This is not a public web site &ndash; it is for the use and benefit of my cousins and friends</li>
+    <li>Information is free, but if you find useful information here you owe the people who gathered this any useful information you possess.</li>
+    <li>E-mail <a href="mailto:{{ site.email }}">{{ site.author }}</a> for information</li>
+  </ol>
+</section>

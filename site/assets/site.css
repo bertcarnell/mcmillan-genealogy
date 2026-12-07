@@ -1,0 +1,487 @@
+/*
+ * McMillan Family Genealogy
+ * Keeps the look of the original site (sandstone home page, white-paper
+ * family pages, Arial / Times type, blue and brown links, image nav buttons)
+ * while adapting to any screen size.
+ */
+
+:root {
+  --brown: #993300;
+  --brown-visited: #cc6633;
+  --brown-dark: #5c2a0c;
+  --sand: #f3e7cf;
+  --link: #0000ee;
+  --link-visited: #0000ee; /* the PAF pages used blue for visited links too */
+  --text: #000;
+  --measure: 62rem;
+  --serif: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  --sans: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Family pages: the "white paper" texture and Times type of the PAF pages. */
+.theme-paper {
+  background: #fff url("../arb/images/whitepap.jpg") repeat;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+}
+
+/* Home page: the sandstone theme and Arial type of the Word page. */
+.theme-stone {
+  background: #e9dcc0 url("../default_files/image001.jpg") repeat;
+  font-family: var(--sans);
+  --link: var(--brown);
+  --link-visited: var(--brown-visited);
+}
+
+a {
+  color: var(--link);
+}
+a:visited {
+  color: var(--link-visited);
+}
+a:hover,
+a:focus-visible {
+  color: var(--brown);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Site header and footer                                                 */
+/* ---------------------------------------------------------------------- */
+
+.site-header {
+  background: var(--brown-dark);
+  color: var(--sand);
+  font-family: var(--sans);
+  border-bottom: 3px solid var(--brown);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.6rem;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand,
+.brand:visited,
+.family-nav a,
+.family-nav a:visited {
+  color: var(--sand);
+}
+.family-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.family-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.25rem;
+}
+.family-nav a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.family-nav a:hover,
+.family-nav a:focus-visible,
+.family-nav a[aria-current] {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.family-nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* On phones the family links scroll sideways instead of taking up the screen. */
+@media (max-width: 40rem) {
+  .site-header .wrap {
+    padding-inline: 0;
+  }
+  .brand {
+    padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+  }
+  .family-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-inline: clamp(0.25rem, 2vw, 1rem);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .family-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.content {
+  flex: 1 0 auto;
+  padding-block: 1rem 2.5rem;
+}
+
+.site-footer {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: #444;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  padding-block: 1rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Family pages (converted Personal Ancestral File output)                */
+/* ---------------------------------------------------------------------- */
+
+.crumbs {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-head {
+  text-align: center;
+}
+.family-title {
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 0.75em 0 0.25em;
+}
+.page-head h1 {
+  font-size: 1.5em;
+  margin: 0.25em 0 0.5em;
+}
+.page-head h1.family-heading {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: bold;
+  margin-top: 0.5em;
+}
+
+hr {
+  border: 0;
+  border-top: 2px groove rgba(0, 0, 0, 0.25);
+  margin: 1rem 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.paf {
+  overflow-wrap: break-word;
+}
+.paf h2,
+.paf h3 {
+  scroll-margin-top: 1rem;
+}
+.paf blockquote {
+  margin: 0.25em 0 1em 2.5em;
+}
+.paf sup a {
+  text-decoration: none;
+}
+:target {
+  background: #fff6c2;
+  outline: 3px solid #fff6c2;
+}
+
+/* "They had the following children:" table */
+table.children {
+  border-collapse: separate;
+  border-spacing: 7px;
+  margin-left: -7px;
+}
+table.children td {
+  vertical-align: top;
+}
+table.children td.num {
+  text-align: right;
+}
+
+/* Home / Previous / Next / Last buttons */
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 2rem 0 0.5rem;
+}
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 6px;
+}
+.pager a:hover,
+.pager a:focus-visible {
+  background: rgba(0, 0, 0, 0.08);
+}
+.pager img {
+  width: 19px;
+  height: 22px;
+}
+.index-links {
+  margin-top: 0;
+}
+
+/* Surname list */
+.surnames {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  columns: 10rem auto;
+  column-gap: 1.5rem;
+}
+.surnames li {
+  padding: 0.15rem 0;
+  break-inside: avoid;
+}
+
+/* Name index */
+.paf-names .surname h3 {
+  margin: 1.25em 0 0.25em;
+}
+.names {
+  list-style: none;
+  margin: 0;
+  padding-left: 2.5em;
+}
+.names li {
+  padding: 0.1rem 0;
+}
+.name-filter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff url("../arb/images/whitepap.jpg");
+  padding: 0.5rem 0;
+  font-family: var(--sans);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+.name-filter[hidden] {
+  display: none;
+}
+.name-filter label {
+  font-weight: bold;
+}
+.name-filter input {
+  flex: 1 1 14rem;
+  max-width: 28rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+.name-filter-count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+/* Family title page (from index.htm) */
+.paf-toc .toc {
+  max-width: 24rem;
+  margin: 0.5rem auto 1.5rem;
+  font-size: 1.1rem;
+}
+.paf-toc .toc li {
+  padding: 0.2rem 0;
+}
+.paf-toc .address {
+  margin: 0 1rem 0.75rem 2.5rem;
+}
+.paf-toc h4 {
+  margin: 1.5rem 0 0.5rem 1.25rem;
+}
+.paf-toc .email {
+  margin-left: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 40rem) {
+  .paf blockquote {
+    margin-left: 1em;
+  }
+  .names {
+    padding-left: 1em;
+  }
+  table.children {
+    border-spacing: 4px;
+    margin-left: -4px;
+  }
+  .paf-toc .address {
+    margin-left: 1.25rem;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Home page (from default.htm)                                           */
+/* ---------------------------------------------------------------------- */
+
+.home-title {
+  text-align: center;
+  font-size: clamp(1.75rem, 6vw, 2rem);
+  font-weight: normal;
+  margin: 0.75rem 0 0.5rem;
+}
+.home-panel {
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+}
+.home-subtitle {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem;
+}
+.home-links-title {
+  text-align: center;
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.conventions {
+  margin: 0;
+  padding-left: 2.25rem;
+}
+.conventions li {
+  padding: 0.15rem 0;
+}
+@media (min-width: 36rem) {
+  .conventions .term {
+    float: left;
+    width: 8.5rem;
+  }
+  .conventions .term + span {
+    display: block;
+    overflow: hidden; /* wrapped lines stay in the description column */
+  }
+}
+
+.lines {
+  list-style: "\27A2  "; /* ➢ – the Wingdings arrow bullet of the original */
+  margin: 0;
+  padding-left: 2.25rem;
+}
+.lines li {
+  padding: 0.25rem 0;
+}
+.lines a {
+  font-size: 1.05rem;
+}
+.line-detail {
+  display: block;
+  font-size: 0.85rem;
+  color: #4a3a2a;
+}
+
+.keep-in-mind {
+  max-width: 44rem;
+  margin: 2rem auto 0;
+  color: red;
+}
+.keep-in-mind h2 {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem;
+}
+.keep-in-mind ol {
+  margin: 0;
+  padding-left: 2.75rem;
+  list-style: decimal;
+}
+.keep-in-mind li {
+  padding: 0.15rem 0;
+}
+.keep-in-mind li::marker {
+  content: counter(list-item) ")  ";
+  font-weight: bold;
+}
+.keep-in-mind a {
+  color: red;
+}
+
+/* ---------------------------------------------------------------------- */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .crumbs,
+  .pager,
+  .name-filter {
+    display: none !important;
+  }
+  body {
+    background: none;
+  }
+}
+
+.conventions li::marker {
+  content: counter(list-item) ")  ";
+}
