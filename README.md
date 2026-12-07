@@ -54,6 +54,12 @@ entry to the `FAMILIES` list at the top of `lib/legacy.js`.
 
 The home page text lives in `site/index.njk`.
 
+The original pages list Wayne McMillan's postal address, phone number and
+e-mail address. These are left out of the published site, including the
+GEDCOM download. On the family title pages they are replaced by a note
+pointing to this repository's Issues (the text is `MAINTAINER_HTML` in
+`lib/legacy.js`).
+
 ## Publishing
 
 `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages

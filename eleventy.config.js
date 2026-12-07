@@ -1,5 +1,6 @@
+import fs from "node:fs";
 import path from "node:path";
-import { loadLegacySite } from "./lib/legacy.js";
+import { loadLegacySite, sanitizeGedcom } from "./lib/legacy.js";
 
 export default function (eleventyConfig) {
   // Images, the GEDCOM download, etc. from the original site in docs/,
@@ -9,6 +10,15 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [from]: to });
   }
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
+
+  // GEDCOM downloads, without the compiler's contact details.
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    for (const { from, to } of loadLegacySite().gedcoms) {
+      const dest = path.join(dir.output, to);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, sanitizeGedcom(fs.readFileSync(from, "utf8")));
+    }
+  });
   eleventyConfig.addWatchTarget("docs/");
   eleventyConfig.addWatchTarget("lib/");
 

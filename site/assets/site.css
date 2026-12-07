@@ -349,18 +349,10 @@ table.children td.num {
 .paf-toc .toc li {
   padding: 0.2rem 0;
 }
-.paf-toc .address {
-  margin: 0 1rem 0.75rem 2.5rem;
-}
-.paf-toc h4 {
-  margin: 1.5rem 0 0.5rem 1.25rem;
-}
-.paf-toc .email {
-  margin-left: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
+.paf-toc .maintainer {
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  text-align: center;
 }
 
 @media (max-width: 40rem) {
@@ -373,9 +365,6 @@ table.children td.num {
   table.children {
     border-spacing: 4px;
     margin-left: -4px;
-  }
-  .paf-toc .address {
-    margin-left: 1.25rem;
   }
 }
 

@@ -1,5 +1,8 @@
+import { ISSUES_URL, MAINTAINER_HTML } from "../../lib/legacy.js";
+
 export default {
   title: "McMillan Family Genealogy",
   author: "Wayne McMillan",
-  email: "harcielw@rrohio.com",
+  issuesUrl: ISSUES_URL,
+  maintainerHtml: MAINTAINER_HTML,
 };
